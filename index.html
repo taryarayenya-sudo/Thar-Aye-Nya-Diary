@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thar Aye Nya (သားအေးည) - 2027 Bilingual Diary</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Lora & Noto Sans Myanmar / Padauk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              50: '#f2f7f5',
+              100: '#dfebe6',
+              200: '#c0d7ce',
+              300: '#96bcae',
+              400: '#6a9b8b',
+              500: '#497f6f',
+              600: '#356558',
+              700: '#2a5147',
+              800: '#23423a',
+              900: '#1c352f',
+            },
+            lake: {
+              50: '#effbfc',
+              100: '#d7f4f6',
+              200: '#b2e8ee',
+              300: '#7cd6e0',
+              400: '#3db9ca',
+              500: '#219cb0',
+              600: '#1c7e94',
+              700: '#1c6578',
+              800: '#1d5362',
+              900: '#1c4653',
+            },
+            paper: {
+              DEFAULT: '#fdfaf3',
+              dark: '#f6f0e2',
+              line: '#e6dcc8',
+            },
+            roseGift: {
+              50: '#fff1f3',
+              100: '#ffe0e5',
+              500: '#e11d48',
+              600: '#be123c',
+              700: '#9f1239',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"Lora"', '"Noto Sans Myanmar"', 'serif'],
+            mm: ['"Noto Sans Myanmar"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper-bg: #fdfaf3;
+      --paper-line: #e7decb;
+    }
+
+    body {
+      font-family: 'Lora', 'Noto Sans Myanmar', serif;
+      background-color: #f0f4f3;
+      color: #1f2d2a;
+      overflow-x: hidden;
+    }
+
+    /* Warm lined notebook paper styling */
+    .notebook-textarea {
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(90deg, transparent 44px, #eac7c7 44px, #eac7c7 45px, transparent 45px),
+        repeating-linear-gradient(
+          transparent,
+          transparent 35px,
+          var(--paper-line) 35px,
+          var(--paper-line) 36px
+        );
+      line-height: 36px;
+      padding-left: 60px;
+      padding-right: 24px;
+      padding-top: 8px;
+      padding-bottom: 24px;
+      background-attachment: local;
+      font-family: 'Lora', 'Noto Sans Myanmar', serif;
+      font-size: 16px;
+      color: #243330;
+      resize: none;
+    }
+
+    .notebook-textarea:focus {
+      outline: none;
+    }
+
+    @media (max-width: 640px) {
+      .notebook-textarea {
+        background-image:
+          repeating-linear-gradient(
+            transparent,
+            transparent 35px,
+            var(--paper-line) 35px,
+            var(--paper-line) 36px
+          );
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a5c0b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6a9b8b;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes bloomPop {
+      0% { transform: scale(0.2) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(1.12) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes shimmerWater {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.85; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .animate-bloom {
+      animation: bloomPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-shimmer {
+      animation: shimmerWater 5s ease-in-out infinite;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    .glass-cover {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 24px 60px rgba(9, 32, 36, 0.35);
+    }
+
+    .book-shadow {
+      box-shadow:
+        0 10px 30px -5px rgba(28, 53, 47, 0.12),
+        0 4px 12px -2px rgba(28, 53, 47, 0.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-lake-200 selection:text-pine-900">
+
+  <!-- =========================================================
+       VIEW 1: COVER PAGE & LOCK SCREEN (Alberta Moraine Lake)
+       ========================================================= -->
+  <div id="coverScreen" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-pine-900">
+    <!-- Full-bleed artistic SVG of Moraine Lake (Banff National Park, Alberta) -->
+    <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Moraine Lake Alberta Illustration">
+      <defs>
+        <!-- Sky Gradient -->
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0f2942" />
+          <stop offset="35%" stop-color="#2b5f82" />
+          <stop offset="68%" stop-color="#76b0be" />
+          <stop offset="100%" stop-color="#f7dfc2" />
+        </linearGradient>
+        <!-- Morning Sun Glow -->
+        <radialGradient id="sunGlow" cx="72%" cy="32%" r="35%">
+          <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.95" />
+          <stop offset="30%" stop-color="#ffd599" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffd599" stop-opacity="0" />
+        </radialGradient>
+        <!-- Distant Mountain Gradient -->
+        <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#486a7c" />
+          <stop offset="100%" stop-color="#294857" />
+        </linearGradient>
+        <!-- Valley of the Ten Peaks Rock Gradient -->
+        <linearGradient id="mtnDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c444e" />
+          <stop offset="55%" stop-color="#1e343c" />
+          <stop offset="100%" stop-color="#162930" />
+        </linearGradient>
+        <!-- Snow Highlight Gradient -->
+        <linearGradient id="snowLit" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fffbf2" />
+          <stop offset="60%" stop-color="#dcecf0" />
+          <stop offset="100%" stop-color="#a8cbd6" />
+        </linearGradient>
+        <linearGradient id="snowShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#96b8c4" />
+          <stop offset="100%" stop-color="#5d8291" />
+        </linearGradient>
+        <!-- Moraine Lake Turquoise Glacial Water -->
+        <linearGradient id="lakeWater" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b6e78" />
+          <stop offset="28%" stop-color="#1394a1" />
+          <stop offset="65%" stop-color="#0d7a88" />
+          <stop offset="100%" stop-color="#08444d" />
+        </linearGradient>
+        <!-- Forest Gradient -->
+        <linearGradient id="forestFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1c4038" />
+          <stop offset="100%" stop-color="#0d2621" />
+        </linearGradient>
+        <linearGradient id="forestNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#132e27" />
+          <stop offset="100%" stop-color="#071713" />
+        </linearGradient>
+        <!-- Reflection Mask -->
+        <linearGradient id="reflectFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+          <stop offset="60%" stop-color="#ffffff" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+
+      <!-- Sky -->
+      <rect width="1440" height="540" fill="url(#skyGrad)" />
+      <rect width="1440" height="540" fill="url(#sunGlow)" />
+
+      <!-- Subtle soft clouds -->
+      <g opacity="0.35" fill="#fff7ea">
+        <ellipse cx="260" cy="145" rx="130" ry="22" />
+        <ellipse cx="330" cy="138" rx="90" ry="18" />
+        <ellipse cx="1100" cy="160" rx="160" ry="20" />
+        <ellipse cx="1010" cy="152" rx="110" ry="16" />
+        <ellipse cx="640" cy="115" rx="120" ry="14" />
+      </g>
+
+      <!-- Valley of the Ten Peaks (Iconic Jagged Peaks) -->
+      <!-- Far layer -->
+      <polygon points="0,480 90,340 190,410 310,275 430,375 560,235 675,345 810,210 950,335 1090,245 1230,350 1350,270 1440,360 1440,515 0,515" fill="url(#mtnFar)" />
+
+      <!-- Main Jagged Ten Peaks -->
+      <polygon points="-20,515 80,355 155,275 235,380 325,220 420,340 500,195 595,310 690,175 785,295 880,190 980,305 1075,215 1170,320 1265,245 1370,335 1460,265 1460,515" fill="url(#mtnDark)" />
+
+      <!-- Sunlit Snow Caps on Right Slopes -->
+      <g opacity="0.96">
+        <polygon points="155,275 235,380 185,355 162,315" fill="url(#snowLit)" />
+        <polygon points="155,275 110,365 142,350 162,315" fill="url(#snowShade)" />
+
+        <polygon points="325,220 420,340 362,320 336,275" fill="url(#snowLit)" />
+        <polygon points="325,220 265,335 305,312 336,275" fill="url(#snowShade)" />
+
+        <polygon points="500,195 595,310 538,295 512,248" fill="url(#snowLit)" />
+        <polygon points="500,195 432,318 475,292 512,248" fill="url(#snowShade)" />
+
+        <polygon points="690,175 785,295 726,282 700,235" fill="url(#snowLit)" />
+        <polygon points="690,175 612,295 660,275 700,235" fill="url(#snowShade)" />
+
+        <polygon points="880,190 980,305 918,288 892,242" fill="url(#snowLit)" />
+        <polygon points="880,190 808,300 852,282 892,242" fill="url(#snowShade)" />
+
+        <polygon points="1075,215 1170,320 1110,300 1085,260" fill="url(#snowLit)" />
+        <polygon points="1075,215 1005,305 1048,290 1085,260" fill="url(#snowShade)" />
+
+        <polygon points="1265,245 1370,335 1300,315 1275,282" fill="url(#snowLit)" />
+      </g>
+
+      <!-- Subtle Glacier Streaks -->
+      <path d="M510 275 Q540 315 580 335 Q555 345 520 320 Z" fill="#cde3ea" opacity="0.6" />
+      <path d="M695 255 Q730 300 770 325 Q740 340 705 305 Z" fill="#d8edf2" opacity="0.65" />
+      <path d="M888 268 Q925 308 965 330 Q930 345 895 310 Z" fill="#cde3ea" opacity="0.6" />
+
+      <!-- Midground Evergreen Tree Line -->
+      <path d="M0,515 L0,470 L30,455 L60,472 L100,445 L140,468 L185,442 L235,465 L280,448 L330,470 L380,452 L430,472 L490,458 L550,475 L620,462 L690,475 L760,460 L830,474 L900,455 L970,472 L1040,450 L1110,468 L1180,445 L1250,465 L1320,442 L1390,462 L1440,448 L1440,515 Z" fill="url(#forestFar)" />
+
+      <!-- Vibrant Turquoise Glacial Waters (Moraine Lake) -->
+      <rect x="0" y="515" width="1440" height="385" fill="url(#lakeWater)" />
+
+      <!-- Soft Mountain Reflections in the Lake -->
+      <g transform="translate(0,1030) scale(1,-0.55)" opacity="0.28">
+        <polygon points="-20,515 80,355 155,275 235,380 325,220 420,340 500,195 595,310 690,175 785,295 880,190 980,305 1075,215 1170,320 1265,245 1370,335 1460,265 1460,515" fill="#0d4a54" />
+        <polygon points="500,195 595,310 538,295 512,248" fill="#8ae0ea" />
+        <polygon points="690,175 785,295 726,282 700,235" fill="#9ff0f7" />
+        <polygon points="880,190 980,305 918,288 892,242" fill="#8ae0ea" />
+      </g>
+
+      <!-- Water Ripples & Shimmer -->
+      <g class="animate-shimmer" stroke="#8deaf2" stroke-linecap="round">
+        <line x1="220" y1="545" x2="360" y2="545" stroke-width="1.5" opacity="0.45" />
+        <line x1="600" y1="560" x2="820" y2="560" stroke-width="2" opacity="0.55" />
+        <line x1="480" y1="595" x2="690" y2="595" stroke-width="1.5" opacity="0.38" />
+        <line x1="920" y1="575" x2="1120" y2="575" stroke-width="1.5" opacity="0.4" />
+        <line x1="340" y1="640" x2="540" y2="640" stroke-width="1.5" opacity="0.3" />
+        <line x1="760" y1="665" x2="1010" y2="665" stroke-width="2" opacity="0.32" />
+        <line x1="560" y1="730" x2="810" y2="730" stroke-width="1.8" opacity="0.24" />
+      </g>
+
+      <!-- Subtle wooden canoe on Moraine Lake -->
+      <g transform="translate(990, 622) scale(0.9)">
+        <path d="M0,10 Q42,26 84,10 L76,2 Q42,12 8,2 Z" fill="#c94b3b" stroke="#611e16" stroke-width="1.2" />
+        <line x1="24" y1="7" x2="60" y2="7" stroke="#f2d6a2" stroke-width="1.8" />
+        <path d="M4,15 Q42,28 80,15" fill="none" stroke="#9ff0f7" stroke-width="1.5" opacity="0.55" />
+      </g>
+
+      <!-- Foreground Left & Right Pine Forests & Rocky Moraine Shore -->
+      <g fill="url(#forestNear)">
+        <!-- Left rocky bank -->
+        <path d="M0,900 L0,590 Q120,620 210,700 Q290,775 380,900 Z" />
+        <!-- Left Pine Trees -->
+        <polygon points="45,425 10,635 80,635" />
+        <polygon points="105,465 65,675 145,675" />
+        <polygon points="175,520 135,715 215,715" />
+        <polygon points="240,585 200,765 280,765" />
+
+        <!-- Right rocky bank -->
+        <path d="M1440,900 L1440,560 Q1310,615 1230,695 Q1140,785 1060,900 Z" />
+        <!-- Right Pine Trees -->
+        <polygon points="1395,395 1350,625 1440,625" />
+        <polygon points="1325,445 1280,665 1370,665" />
+        <polygon points="1255,505 1215,705 1295,705" />
+        <polygon points="1185,575 1145,755 1225,755" />
+      </g>
+    </svg>
+
+    <!-- Subtle dark vignette for text legibility -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/45 pointer-events-none"></div>
+
+    <!-- Glassmorphism Cover Card -->
+    <div class="relative z-10 w-full max-w-md mx-4 p-7 sm:p-9 rounded-3xl glass-cover text-white text-center animate-fade-in">
+      <!-- Subtle Maple + Lotus Emblem -->
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/20 border border-white/30 mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-rose-200" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2c-.6 1.5-2.5 2.8-2.5 5 0 1.4.8 2.5 2 3-1.5-.3-3.1.1-4.1 1.2 1.6.9 2.5 2.5 2.5 4.3-1-.5-2.1-.6-3.2-.3.6 1.8 2.1 3.1 4 3.4-.3 1.2-.2 2.4.3 3.4h2c.5-1 .6-2.2.3-3.4 1.9-.3 3.4-1.6 4-3.4-1.1-.3-2.2-.2-3.2.3 0-1.8.9-3.4 2.5-4.3-1-1.1-2.6-1.5-4.1-1.2 1.2-.5 2-1.6 2-3 0-2.2-1.9-3.5-2.5-5z"/>
+        </svg>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.28em] text-lake-100 font-medium mb-1">
+        Banff National Park • Alberta, Canada
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight drop-shadow-md">
+        Thar Aye Nya
+      </h1>
+      <p class="font-mm text-xl sm:text-2xl font-medium text-lake-50 mt-1 drop-shadow">
+        သားအေးည
+      </p>
+      <div class="w-16 h-0.5 bg-white/50 mx-auto my-4 rounded-full"></div>
+      <p class="text-sm sm:text-base text-white/95 font-medium">
+        2027 Bilingual Diary • ၂၀၂၇ ဒိုင်ယာရီ
+      </p>
+
+      <!-- Password Form (Create or Unlock) -->
+      <div id="authSection" class="mt-6 text-left">
+        <label id="authLabel" for="passwordInput" class="block text-xs sm:text-sm font-medium text-white/90 mb-2 text-center">
+          Enter your password / စကားဝှက်ရိုက်ထည့်ပါ
+        </label>
+
+        <div class="relative">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="••••••••"
+            class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/40 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-lake-200 focus:bg-white/25 transition text-center tracking-widest"
+          />
+          <button
+            type="button"
+            id="togglePassBtn"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-1"
+            title="Show/Hide Password"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-7.5 9.75-7.5S21.75 12 21.75 12s-3.75 7.5-9.75 7.5S2.25 12 2.25 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Confirm password only shown on first launch -->
+        <div id="confirmPasswordWrap" class="mt-3 hidden">
+          <label for="confirmPasswordInput" class="block text-xs text-white/85 mb-1.5 text-center">
+            Confirm password / စကားဝှက်ထပ်မံရိုက်ထည့်ပါ
+          </label>
+          <input
+            type="password"
+            id="confirmPasswordInput"
+            placeholder="••••••••"
+            class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/40 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-lake-200 focus:bg-white/25 transition text-center tracking-widest"
+          />
+        </div>
+
+        <p id="authError" class="text-rose-200 bg-rose-950/60 border border-rose-300/30 rounded-lg px-3 py-2 text-xs text-center mt-3 hidden"></p>
+
+        <button
+          id="unlockBtn"
+          class="w-full mt-4 py-3.5 px-6 rounded-xl bg-gradient-to-r from-lake-500 to-pine-600 hover:from-lake-400 hover:to-pine-500 text-white font-semibold shadow-lg transition transform active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span id="unlockBtnText">Unlock Diary / ဒိုင်ယာရီဖွင့်ရန်</span>
+        </button>
+
+        <p class="text-[11px] text-white/75 text-center mt-4">
+          Private & stored safely on your device • သင့်စက်ထဲတွင်သာ လုံခြုံစွာ သိမ်းဆည်းပါသည်
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: MAIN DIARY APPLICATION
+       ========================================================= -->
+  <div id="diaryApp" class="hidden min-h-screen flex flex-col">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-pine-900 text-white shadow-md border-b border-pine-700/60">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button
+            id="mobileMenuBtn"
+            class="lg:hidden p-2 rounded-lg hover:bg-pine-800 text-lake-100"
+            aria-label="Toggle Calendar"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+          <div class="truncate">
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight leading-tight flex items-center gap-2">
+              <span>Thar Aye Nya</span>
+              <span class="font-mm text-sm sm:text-base font-normal text-lake-200">သားအေးည</span>
+            </h1>
+            <p class="text-[10px] sm:text-xs text-pine-200 leading-none">
+              2027 Bilingual Diary • ၂၀၂၇ ဒိုင်ယာရီ
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Rose Garden, Search, Backup, Lock -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Rose Garden Counter Button -->
+          <button
+            id="openRoseGardenBtn"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-roseGift-600/90 hover:bg-roseGift-500 border border-rose-300/40 text-white text-xs sm:text-sm font-medium shadow transition cursor-pointer"
+            title="Rose Garden / နှင်းဆီဥယျာဉ်"
+          >
+            <span class="text-base leading-none">🌹</span>
+            <span id="roseCountHeader" class="font-bold">0</span>
+            <span class="hidden md:inline font-mm">နှင်းဆီ</span>
+          </button>
+
+          <!-- Search Button -->
+          <button
+            id="openSearchBtn"
+            class="p-2 rounded-lg bg-pine-800/80 hover:bg-pine-700 text-lake-100 transition cursor-pointer"
+            title="Search / ရှာဖွေရန်"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+
+          <!-- Backup / Export Button -->
+          <button
+            id="exportBtn"
+            class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pine-800/80 hover:bg-pine-700 text-lake-100 text-xs font-medium transition cursor-pointer"
+            title="Export Backup / ဒေတာသိမ်းဆည်းရန်"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span>Backup</span>
+          </button>
+
+          <!-- Lock Button -->
+          <button
+            id="lockAppBtn"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-lake-600/90 hover:bg-lake-500 text-white text-xs sm:text-sm font-medium transition cursor-pointer"
+            title="Lock Diary / သော့ခတ်ရန်"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            <span class="hidden sm:inline">Lock</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout: Sidebar Calendar + Daily Diary Page -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 py-4 sm:py-6 flex gap-6 relative">
+
+      <!-- Sidebar Backdrop (Mobile) -->
+      <div id="sidebarBackdrop" class="fixed inset-0 bg-black/45 z-30 hidden lg:hidden"></div>
+
+      <!-- Left Sidebar: 2027 Calendar & Month Switcher -->
+      <aside
+        id="calendarSidebar"
+        class="fixed lg:static inset-y-0 left-0 z-40 w-[300px] sm:w-[320px] shrink-0 bg-white lg:bg-transparent p-4 lg:p-0 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out"
+      >
+        <div class="bg-white rounded-2xl p-4 book-shadow border border-pine-100 sticky top-20">
+          <!-- Close button on mobile -->
+          <div class="flex items-center justify-between lg:hidden mb-3 pb-2 border-b border-pine-100">
+            <span class="font-semibold text-pine-800 text-sm">2027 Calendar / ပြက္ခဒိန်</span>
+            <button id="closeSidebarBtn" class="p-1 text-pine-600 hover:text-pine-900">✕</button>
+          </div>
+
+          <!-- Month Selector Header -->
+          <div class="flex items-center justify-between mb-3">
+            <button id="prevMonthBtn" class="p-1.5 rounded-lg hover:bg-pine-50 text-pine-700 transition cursor-pointer" title="Previous Month">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+            </button>
+            <div class="text-center">
+              <h2 id="calMonthEn" class="font-serif font-bold text-pine-900 text-base leading-tight">January 2027</h2>
+              <p id="calMonthMm" class="font-mm text-xs text-lake-700 font-medium">၂၀၂၇ ဇန်နဝါရီလ</p>
+            </div>
+            <button id="nextMonthBtn" class="p-1.5 rounded-lg hover:bg-pine-50 text-pine-700 transition cursor-pointer" title="Next Month">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Quick Month Jump Dropdown -->
+          <select id="monthJumpSelect" class="w-full mb-3 px-2.5 py-1.5 rounded-lg border border-pine-200 text-xs text-pine-800 bg-pine-50/50 focus:outline-none focus:ring-2 focus:ring-lake-400">
+          </select>
+
+          <!-- Day Names -->
+          <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-pine-500 mb-1.5">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+
+          <!-- Calendar Days Grid -->
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+
+          <!-- Legend -->
+          <div class="mt-4 pt-3 border-t border-pine-100 flex flex-wrap gap-x-3 gap-y-1.5 text-[10px] text-pine-600">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-roseGift-500"></span> Myanmar</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-lake-500"></span> Canada</span>
+            <span class="flex items-center gap-1">🌹 Saved Entry</span>
+          </div>
+
+          <!-- Holidays in this Month -->
+          <div class="mt-4 pt-3 border-t border-pine-100">
+            <h3 class="text-[11px] font-semibold text-pine-700 uppercase tracking-wider mb-2">
+              Holidays / ဤလအတွက် အထိမ်းအမှတ်နေ့များ
+            </h3>
+            <ul id="monthHolidayList" class="space-y-1.5 text-xs"></ul>
+          </div>
+
+          <!-- Mobile Backup Button -->
+          <button
+            id="exportBtnMobile"
+            class="sm:hidden w-full mt-4 py-2 rounded-xl bg-pine-100 hover:bg-pine-200 text-pine-800 text-xs font-medium flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Backup Entries / ဒေတာသိမ်းဆည်းရန်
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Main Area: Bilingual Daily Diary Sheet -->
+      <main class="flex-1 min-w-0">
+        <div class="bg-paper rounded-2xl book-shadow border border-paper-line overflow-hidden">
+
+          <!-- Top Bilingual Date Banner -->
+          <div class="bg-gradient-to-r from-pine-800 via-pine-700 to-lake-800 text-white px-5 sm:px-8 py-5 relative">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p id="dailyDateEn" class="font-serif text-xl sm:text-2xl font-bold tracking-tight">
+                  Friday, January 1, 2027
+                </p>
+                <p id="dailyDateMm" class="font-mm text-sm sm:text-base text-lake-100 mt-0.5">
+                  ၂၀၂၇ ဇန်နဝါရီလ ၁ ရက်၊ သောကြာနေ့
+                </p>
+              </div>
+              <!-- Day Prev / Next Controls -->
+              <div class="flex items-center gap-1.5">
+                <button id="prevDayBtn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition cursor-pointer" title="Previous Day">
+                  ‹ Prev
+                </button>
+                <button id="nextDayBtn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition cursor-pointer" title="Next Day">
+                  Next ›
+                </button>
+              </div>
+            </div>
+
+            <!-- Holiday Banner (Shown dynamically when date is a holiday) -->
+            <div id="holidayBanner" class="hidden mt-3.5 px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm flex items-center gap-2.5 text-sm">
+              <span id="holidayEmoji" class="text-xl">🎉</span>
+              <div>
+                <p id="holidayNameEn" class="font-semibold text-white leading-tight"></p>
+                <p id="holidayNameMm" class="font-mm text-xs text-lake-100"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mood, Weather & Gratitude Meta Row -->
+          <div class="px-4 sm:px-8 py-3.5 bg-paper-dark/60 border-b border-paper-line flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <!-- Mood Selector -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-pine-700 font-medium">Mood / စိတ်ခံစားချက်:</span>
+              <div id="moodSelector" class="flex items-center gap-1">
+                <button type="button" data-mood="😊" class="mood-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Happy / ပျော်ရွှင်">😊</button>
+                <button type="button" data-mood="😌" class="mood-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Peaceful / အေးချမ်း">😌</button>
+                <button type="button" data-mood="🥰" class="mood-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Grateful / ကျေးဇူးတင်">🥰</button>
+                <button type="button" data-mood="🤔" class="mood-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Thoughtful / တွေးတော">🤔</button>
+                <button type="button" data-mood="😔" class="mood-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Sad / ဝမ်းနည်း">😔</button>
+              </div>
+            </div>
+
+            <!-- Weather Selector -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-pine-700 font-medium">Weather / ရာသီဥတု:</span>
+              <div id="weatherSelector" class="flex items-center gap-1">
+                <button type="button" data-weather="☀️" class="weather-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Sunny">☀️</button>
+                <button type="button" data-weather="⛅" class="weather-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Partly Cloudy">⛅</button>
+                <button type="button" data-weather="🌧️" class="weather-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Rainy">🌧️</button>
+                <button type="button" data-weather="❄️" class="weather-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Snowy">❄️</button>
+                <button type="button" data-weather="🌬️" class="weather-btn p-1.5 rounded-lg hover:bg-white transition cursor-pointer text-lg" title="Windy">🌬️</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gratitude Field -->
+          <div class="px-4 sm:px-8 py-3 border-b border-paper-line bg-paper flex flex-col sm:flex-row sm:items-center gap-2">
+            <label for="gratitudeInput" class="text-xs sm:text-sm font-medium text-pine-700 shrink-0 flex items-center gap-1.5">
+              <span>🙏</span>
+              <span>Gratitude / ကျေးဇူးတင်မိသောအရာ:</span>
+            </label>
+            <input
+              type="text"
+              id="gratitudeInput"
+              placeholder="Write something you are thankful for today... / ဒီနေ့ ကျေးဇူးတင်မိတာလေး ရေးပါ..."
+              class="flex-1 bg-transparent border-b border-dashed border-pine-300 focus:border-lake-500 focus:outline-none py-1 text-sm text-pine-900 placeholder-pine-300"
+            />
+          </div>
+
+          <!-- Expandable Multi-Page Tabs -->
+          <div class="px-4 sm:px-8 py-2.5 bg-paper-dark/40 border-b border-paper-line flex items-center justify-between gap-2 flex-wrap">
+            <div id="pageTabs" class="flex items-center gap-1.5 flex-wrap"></div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="deletePageBtn"
+                type="button"
+                class="hidden px-2.5 py-1 rounded-lg text-xs font-medium text-roseGift-600 hover:bg-roseGift-50 border border-roseGift-100 transition cursor-pointer"
+                title="Delete current extra page"
+              >
+                Delete Page / ဖျက်ရန်
+              </button>
+              <button
+                id="addPageBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-pine-700 hover:bg-pine-600 text-white text-xs font-medium shadow-sm transition cursor-pointer flex items-center gap-1"
+              >
+                <span>+ Add Page</span>
+                <span class="font-mm hidden sm:inline">/ စာမျက်နှာအသစ်ထပ်ထည့်ရန်</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lined Diary Writing Area -->
+          <div class="relative">
+            <textarea
+              id="diaryTextarea"
+              rows="14"
+              class="w-full notebook-textarea min-h-[460px] focus:ring-0"
+              placeholder="Dear Diary... / ချစ်ရပါသော ဒိုင်ယာရီ...&#10;Write your thoughts in English or Burmese. Every day you write earns you a blooming rose!&#10;အင်္ဂလိပ်လိုဖြစ်စေ၊ မြန်မာလိုဖြစ်စေ လွတ်လပ်စွာ ရေးသားနိုင်ပါတယ်။ တစ်ရက်စာ ရေးပြီးတိုင်း နှင်းဆီတစ်ပွင့် လက်ဆောင်ရရှိမှာပါ။"
+            ></textarea>
+          </div>
+
+          <!-- Footer Action Bar -->
+          <div class="px-4 sm:px-8 py-4 bg-paper-dark/70 border-t border-paper-line flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-xs text-pine-600">
+              <span id="wordCountBadge">0 words</span>
+              <span>•</span>
+              <span id="saveStatus" class="text-pine-500">Not saved yet</span>
+              <span id="roseEarnedBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-roseGift-50 text-roseGift-600 font-medium border border-roseGift-100">
+                🌹 Rose earned!
+              </span>
+            </div>
+
+            <button
+              id="saveEntryBtn"
+              type="button"
+              class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-lake-600 to-pine-700 hover:from-lake-500 hover:to-pine-600 text-white text-sm font-semibold shadow-md transition transform active:scale-[0.98] flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Save Entry / မှတ်တမ်းသိမ်းရန်</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: ROSE REWARD GIFT (နှင်းဆီပန်း လက်ဆောင်)
+       ========================================================= -->
+  <div id="roseRewardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl border border-roseGift-100 relative overflow-hidden">
+      <!-- Soft rosy glow background -->
+      <div class="absolute inset-0 bg-gradient-to-b from-roseGift-50/90 via-white to-white pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <!-- Gorgeous Blooming Red Rose SVG -->
+        <div class="w-32 h-32 mx-auto mb-3 animate-bloom flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stem & Leaves -->
+            <path d="M60 66 Q58 90 60 112" stroke="#2d6a4f" stroke-width="4.5" stroke-linecap="round" fill="none" />
+            <path d="M59 86 Q40 78 34 89 Q46 98 59 88 Z" fill="#40916c" />
+            <path d="M61 92 Q78 82 86 92 Q75 102 61 94 Z" fill="#52b788" />
+            <!-- Outer Petals -->
+            <path d="M60 22 C35 18 22 42 36 60 C46 72 74 72 84 60 C98 42 85 18 60 22 Z" fill="#be123c" />
+            <path d="M60 26 C40 24 30 42 41 56 C49 66 71 66 79 56 C90 42 80 24 60 26 Z" fill="#e11d48" />
+            <!-- Inner Swirl Petals -->
+            <path d="M60 32 C46 31 41 44 48 53 C53 59 67 59 72 53 C79 44 74 31 60 32 Z" fill="#f43f5e" />
+            <path d="M60 38 C51 37 49 45 53 50 C57 54 63 54 67 50 C71 45 69 37 60 38 Z" fill="#fb7185" />
+            <path d="M60 41 C56 41 55 45 58 47 C61 49 64 47 64 44 C64 42 62 41 60 41 Z" fill="#ffe4e6" />
+          </svg>
+        </div>
+
+        <h3 class="font-serif text-2xl font-bold text-roseGift-700">A Rose for Your Day!</h3>
+        <p class="font-mm text-base font-medium text-roseGift-600 mt-1">
+          ဒီနေ့အတွက် နှင်းဆီတပွင့် လက်ဆောင်
+        </p>
+        <p id="roseRewardDate" class="text-xs text-pine-500 mt-2"></p>
+        <p class="text-xs text-pine-600 mt-3 leading-relaxed">
+          Thank you for capturing your memories today.<br />
+          သင့်ရဲ့ တစ်နေ့တာ မှတ်တမ်းလေးအတွက် ကျေးဇူးတင်ပါတယ်။
+        </p>
+
+        <button
+          id="closeRoseModalBtn"
+          class="mt-6 w-full py-3 rounded-xl bg-roseGift-600 hover:bg-roseGift-500 text-white font-semibold text-sm shadow-md transition cursor-pointer"
+        >
+          Keep in My Garden / ဥယျာဉ်ထဲသိမ်းမည်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ROSE GARDEN VIEW (နှင်းဆီဥယျာဉ်)
+       ========================================================= -->
+  <div id="roseGardenModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-pine-100 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-pine-100">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-pine-900">Rose Garden • နှင်းဆီဥယျာဉ်</h3>
+          <p class="text-xs text-pine-500">Every day you write adds a blooming rose to your 2027 garden.</p>
+        </div>
+        <button id="closeRoseGardenBtn" class="p-1.5 rounded-lg hover:bg-pine-50 text-pine-600 cursor-pointer">✕</button>
+      </div>
+
+      <div id="roseGardenContent" class="py-5 overflow-y-auto flex-1"></div>
+
+      <div class="pt-3 border-t border-pine-100 flex items-center justify-between text-xs text-pine-600">
+        <span id="roseGardenTotalLabel" class="font-semibold text-roseGift-600">Total: 0 Roses</span>
+        <button id="closeRoseGardenFooterBtn" class="px-4 py-1.5 rounded-lg bg-pine-100 hover:bg-pine-200 text-pine-800 font-medium cursor-pointer">
+          Close / ပိတ်ရန်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: SEARCH ENTRIES
+       ========================================================= -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-pine-100 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-pine-100">
+        <h3 class="font-serif text-xl font-bold text-pine-900">Search Diary • မှတ်တမ်းရှာဖွေရန်</h3>
+        <button id="closeSearchBtn" class="p-1.5 rounded-lg hover:bg-pine-50 text-pine-600 cursor-pointer">✕</button>
+      </div>
+
+      <div class="mt-4">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Type keyword in English or Burmese... / စာသားရိုက်ရှာပါ..."
+          class="w-full px-4 py-2.5 rounded-xl border border-pine-200 focus:outline-none focus:ring-2 focus:ring-lake-400 text-sm"
+        />
+      </div>
+
+      <div id="searchResults" class="mt-4 space-y-2.5 overflow-y-auto flex-1 min-h-[120px]"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+       ========================================================= -->
+  <script>
+    (() => {
+      const STORAGE_KEYS = {
+        password: 'thar_aye_nya_2027_password',
+        entries: 'thar_aye_nya_2027_entries',
+        roses: 'thar_aye_nya_2027_roses'
+      };
+
+      const MONTHS_EN = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const MONTHS_MM = [
+        'ဇန်နဝါရီလ', 'ဖေဖော်ဝါရီလ', 'မတ်လ', 'ဧပြီလ', 'မေလ', 'ဇွန်လ',
+        'ဇူလိုင်လ', 'ဩဂုတ်လ', 'စက်တင်ဘာလ', 'အောက်တိုဘာလ', 'နိုဝင်ဘာလ', 'ဒီဇင်ဘာလ'
+      ];
+      const DAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const DAYS_MM = ['တနင်္ဂနွေနေ့', 'တနင်္လာနေ့', 'အင်္ဂါနေ့', 'ဗုဒ္ဓဟူးနေ့', 'ကြာသပတေးနေ့', 'သောကြာနေ့', 'စနေနေ့'];
+
+      // Complete 2027 Myanmar & Canadian Holidays
+      const HOLIDAYS_2027 = {
+        '2027-01-01': { en: "New Year's Day (Canada & International)", mm: 'နှစ်သစ်ကူးနေ့', type: 'ca', emoji: '🎉' },
+        '2027-01-04': { en: 'Myanmar Independence Day', mm: 'မြန်မာ့လွတ်လပ်ရေးနေ့', type: 'mm', emoji: '🇲🇲' },
+        '2027-02-12': { en: 'Union Day (Myanmar)', mm: 'ပြည်ထောင်စုနေ့', type: 'mm', emoji: '🇲🇲' },
+        '2027-02-15': { en: 'Family Day (Alberta)', mm: 'မိသားစုနေ့ (အယ်လ်ဘာတာ)', type: 'ca', emoji: '🍁' },
+        '2027-03-02': { en: "Peasants' Day (Myanmar)", mm: 'တောင်သူလယ်သမားနေ့', type: 'mm', emoji: '🌾' },
+        '2027-03-26': { en: 'Good Friday (Canada)', mm: 'သောကြာနေ့ကောင်း', type: 'ca', emoji: '✝️' },
+        '2027-03-27': { en: 'Armed Forces Day (Myanmar)', mm: 'တပ်မတော်နေ့', type: 'mm', emoji: '⭐' },
+        '2027-04-13': { en: 'Thingyan Water Festival (Day 1)', mm: 'သင်္ကြန်အကြိုနေ့', type: 'mm', emoji: '💦' },
+        '2027-04-14': { en: 'Thingyan Water Festival (Day 2)', mm: 'သင်္ကြန်အကျနေ့', type: 'mm', emoji: '💦' },
+        '2027-04-15': { en: 'Thingyan Water Festival (Day 3)', mm: 'သင်္ကြန်အကြတ်နေ့', type: 'mm', emoji: '💦' },
+        '2027-04-16': { en: 'Thingyan Water Festival (Day 4)', mm: 'သင်္ကြန်အတက်နေ့', type: 'mm', emoji: '💦' },
+        '2027-04-17': { en: 'Myanmar New Year Day', mm: 'မြန်မာနှစ်ဆန်းတစ်ရက်နေ့', type: 'mm', emoji: '🌸' },
+        '2027-05-24': { en: 'Victoria Day (Canada)', mm: 'ဗစ်တိုးရီးယားနေ့', type: 'ca', emoji: '🍁' },
+        '2027-07-01': { en: 'Canada Day (Confederation / Independence)', mm: 'ကနေဒါနေ့ (ကနေဒါလွတ်လပ်ရေးနေ့)', type: 'ca', emoji: '🇨🇦' },
+        '2027-07-19': { en: "Martyrs' Day (Myanmar)", mm: 'အာဇာနည်နေ့', type: 'mm', emoji: '🕯️' },
+        '2027-08-02': { en: 'Heritage Day (Alberta)', mm: 'အမွေအနှစ်နေ့ (အယ်လ်ဘာတာ)', type: 'ca', emoji: '🏔️' },
+        '2027-09-06': { en: 'Labour Day (Canada)', mm: 'အလုပ်သမားနေ့', type: 'ca', emoji: '🛠️' },
+        '2027-09-30': { en: 'National Day for Truth and Reconciliation', mm: 'အမျိုးသားအမှန်တရားနှင့် ပြန်လည်သင့်မြတ်ရေးနေ့', type: 'ca', emoji: '🧡' },
+        '2027-10-11': { en: 'Thanksgiving Day (Canada)', mm: 'ကျေးဇူးတော်ချီးမွမ်းနေ့', type: 'ca', emoji: '🍂' },
+        '2027-11-11': { en: 'Remembrance Day (Canada)', mm: 'အောက်မေ့ဖွယ်နေ့', type: 'ca', emoji: '🌺' },
+        '2027-11-25': { en: 'National Day (Myanmar)', mm: 'အမျိုးသားနေ့', type: 'mm', emoji: '🇲🇲' },
+        '2027-12-25': { en: 'Christmas Day', mm: 'ခရစ္စမတ်နေ့', type: 'ca', emoji: '🎄' },
+        '2027-12-26': { en: 'Boxing Day (Canada)', mm: 'ဘောက်ဆင်ဒေး', type: 'ca', emoji: '🎁' }
+      };
+
+      // Convert Arabic digits to Myanmar digits
+      function toMyanmarDigits(num) {
+        const mmDigits = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+        return String(num).replace(/\d/g, d => mmDigits[d]);
+      }
+
+      // Format YYYY-MM-DD
+      function formatDateKey(monthIdx, day) {
+        const m = String(monthIdx + 1).padStart(2, '0');
+        const d = String(day).padStart(2, '0');
+        return `2027-${m}-${d}`;
+      }
+
+      // Parse YYYY-MM-DD to { year, monthIdx, day, dateObj }
+      function parseDateKey(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return {
+          year: y,
+          monthIdx: m - 1,
+          day: d,
+          dateObj: new Date(y, m - 1, d)
+        };
+      }
+
+      // State
+      let entries = JSON.parse(localStorage.getItem(STORAGE_KEYS.entries) || '{}');
+      let roses = JSON.parse(localStorage.getItem(STORAGE_KEYS.roses) || '[]');
+      let currentDateKey = '2027-01-01';
+      let currentMonthIdx = 0; // 0 = Jan 2027
+      let currentPageIdx = 0;
+      let isSetupMode = !localStorage.getItem(STORAGE_KEYS.password);
+
+      // Elements
+      const coverScreen = document.getElementById('coverScreen');
+      const diaryApp = document.getElementById('diaryApp');
+      const authLabel = document.getElementById('authLabel');
+      const passwordInput = document.getElementById('passwordInput');
+      const confirmPasswordWrap = document.getElementById('confirmPasswordWrap');
+      const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+      const authError = document.getElementById('authError');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const unlockBtnText = document.getElementById('unlockBtnText');
+      const togglePassBtn = document.getElementById('togglePassBtn');
+
+      const calendarSidebar = document.getElementById('calendarSidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+      const calMonthEn = document.getElementById('calMonthEn');
+      const calMonthMm = document.getElementById('calMonthMm');
+      const monthJumpSelect = document.getElementById('monthJumpSelect');
+      const calendarGrid = document.getElementById('calendarGrid');
+      const monthHolidayList = document.getElementById('monthHolidayList');
+
+      const dailyDateEn = document.getElementById('dailyDateEn');
+      const dailyDateMm = document.getElementById('dailyDateMm');
+      const holidayBanner = document.getElementById('holidayBanner');
+      const holidayEmoji = document.getElementById('holidayEmoji');
+      const holidayNameEn = document.getElementById('holidayNameEn');
+      const holidayNameMm = document.getElementById('holidayNameMm');
+
+      const gratitudeInput = document.getElementById('gratitudeInput');
+      const pageTabs = document.getElementById('pageTabs');
+      const addPageBtn = document.getElementById('addPageBtn');
+      const deletePageBtn = document.getElementById('deletePageBtn');
+      const diaryTextarea = document.getElementById('diaryTextarea');
+      const wordCountBadge = document.getElementById('wordCountBadge');
+      const saveStatus = document.getElementById('saveStatus');
+      const roseEarnedBadge = document.getElementById('roseEarnedBadge');
+      const saveEntryBtn = document.getElementById('saveEntryBtn');
+
+      const roseCountHeader = document.getElementById('roseCountHeader');
+      const roseRewardModal = document.getElementById('roseRewardModal');
+      const roseRewardDate = document.getElementById('roseRewardDate');
+      const closeRoseModalBtn = document.getElementById('closeRoseModalBtn');
+
+      const roseGardenModal = document.getElementById('roseGardenModal');
+      const openRoseGardenBtn = document.getElementById('openRoseGardenBtn');
+      const closeRoseGardenBtn = document.getElementById('closeRoseGardenBtn');
+      const closeRoseGardenFooterBtn = document.getElementById('closeRoseGardenFooterBtn');
+      const roseGardenContent = document.getElementById('roseGardenContent');
+      const roseGardenTotalLabel = document.getElementById('roseGardenTotalLabel');
+
+      const searchModal = document.getElementById('searchModal');
+      const openSearchBtn = document.getElementById('openSearchBtn');
+      const closeSearchBtn = document.getElementById('closeSearchBtn');
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+
+      // Hash helper (simple client-side obfuscation for localStorage)
+      function encodePassword(str) {
+        try {
+          return btoa(unescape(encodeURIComponent('SAN2027::' + str)));
+        } catch {
+          return str;
+        }
+      }
+
+      // Initialize Auth Screen
+      function initAuthUI() {
+        isSetupMode = !localStorage.getItem(STORAGE_KEYS.password);
+        authError.classList.add('hidden');
+        passwordInput.value = '';
+        confirmPasswordInput.value = '';
+
+        if (isSetupMode) {
+          authLabel.textContent = 'Create your diary password / စကားဝှက်အသစ်ဖန်တီးပါ';
+          confirmPasswordWrap.classList.remove('hidden');
+          unlockBtnText.textContent = 'Create & Open Diary / ဖန်တီးပြီး ဖွင့်မည်';
+        } else {
+          authLabel.textContent = 'Enter your password / စကားဝှက်ရိုက်ထည့်ပါ';
+          confirmPasswordWrap.classList.add('hidden');
+          unlockBtnText.textContent = 'Unlock Diary / ဒိုင်ယာရီဖွင့်ရန်';
+        }
+      }
+
+      function handleAuthSubmit() {
+        const pwd = passwordInput.value.trim();
+        if (!pwd || pwd.length < 3) {
+          authError.textContent = 'Please enter at least 3 characters. / စာလုံး ၃ လုံးအနည်းဆုံး ထည့်ပါ။';
+          authError.classList.remove('hidden');
+          return;
+        }
+
+        if (isSetupMode) {
+          const confirmPwd = confirmPasswordInput.value.trim();
+          if (pwd !== confirmPwd) {
+            authError.textContent = 'Passwords do not match. / စကားဝှက် နှစ်ခု မတူပါ။';
+            authError.classList.remove('hidden');
+            return;
+          }
+          localStorage.setItem(STORAGE_KEYS.password, encodePassword(pwd));
+          openDiaryApp();
+        } else {
+          const stored = localStorage.getItem(STORAGE_KEYS.password);
+          if (encodePassword(pwd) === stored) {
+            openDiaryApp();
+          } else {
+            authError.textContent = 'Incorrect password. / စကားဝှက် မှားနေပါသည်။';
+            authError.classList.remove('hidden');
+          }
+        }
+      }
+
+      function openDiaryApp() {
+        coverScreen.classList.add('hidden');
+        diaryApp.classList.remove('hidden');
+        renderMonthJump();
+        renderCalendar();
+        loadDay(currentDateKey);
+        updateRoseCountUI();
+      }
+
+      function lockDiaryApp() {
+        saveCurrentDraftToMemory(false);
+        diaryApp.classList.add('hidden');
+        coverScreen.classList.remove('hidden');
+        initAuthUI();
+      }
+
+      togglePassBtn.addEventListener('click', () => {
+        const isPass = passwordInput.type === 'password';
+        passwordInput.type = isPass ? 'text' : 'password';
+        confirmPasswordInput.type = isPass ? 'text' : 'password';
+      });
+
+      unlockBtn.addEventListener('click', handleAuthSubmit);
+      passwordInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !isSetupMode) handleAuthSubmit();
+      });
+      confirmPasswordInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && isSetupMode) handleAuthSubmit();
+      });
+      document.getElementById('lockAppBtn').addEventListener('click', lockDiaryApp);
+
+      // Populate Month Jump Dropdown
+      function renderMonthJump() {
+        monthJumpSelect.innerHTML = '';
+        MONTHS_EN.forEach((m, idx) => {
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = `${m} 2027 • ${MONTHS_MM[idx]}`;
+          monthJumpSelect.appendChild(opt);
+        });
+        monthJumpSelect.value = currentMonthIdx;
+      }
+
+      monthJumpSelect.addEventListener('change', e => {
+        currentMonthIdx = Number(e.target.value);
+        renderCalendar();
+      });
+
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        if (currentMonthIdx > 0) {
+          currentMonthIdx--;
+          renderCalendar();
+        }
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        if (currentMonthIdx < 11) {
+          currentMonthIdx++;
+          renderCalendar();
+        }
+      });
+
+      // Render 2027 Calendar Month Grid
+      function renderCalendar() {
+        calMonthEn.textContent = `${MONTHS_EN[currentMonthIdx]} 2027`;
+        calMonthMm.textContent = `၂၀၂၇ ${MONTHS_MM[currentMonthIdx]}`;
+        monthJumpSelect.value = currentMonthIdx;
+
+        calendarGrid.innerHTML = '';
+
+        const firstDayOfWeek = new Date(2027, currentMonthIdx, 1).getDay();
+        const daysInMonth = new Date(2027, currentMonthIdx + 1, 0).getDate();
+
+        // Empty slots before day 1
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const spacer = document.createElement('div');
+          calendarGrid.appendChild(spacer);
+        }
+
+        const monthHolidays = [];
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = formatDateKey(currentMonthIdx, d);
+          const isSelected = key === currentDateKey;
+          const holiday = HOLIDAYS_2027[key];
+          const hasRose = roses.includes(key);
+
+          if (holiday) monthHolidays.push({ day: d, key, ...holiday });
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = [
+            'relative h-9 rounded-xl text-xs font-medium flex flex-col items-center justify-center transition cursor-pointer',
+            isSelected
+              ? 'bg-pine-800 text-white shadow-sm font-bold'
+              : holiday
+                ? 'bg-pine-50 text-pine-900 hover:bg-lake-100'
+                : 'text-pine-800 hover:bg-pine-50'
+          ].join(' ');
+
+          const numSpan = document.createElement('span');
+          numSpan.textContent = d;
+          btn.appendChild(numSpan);
+
+          // Dots / indicators
+          const indicatorWrap = document.createElement('div');
+          indicatorWrap.className = 'flex items-center gap-0.5 leading-none h-2';
+
+          if (holiday) {
+            const dot = document.createElement('span');
+            dot.className = `w-1.5 h-1.5 rounded-full ${holiday.type === 'mm' ? 'bg-roseGift-500' : 'bg-lake-500'}`;
+            indicatorWrap.appendChild(dot);
+          }
+          if (hasRose) {
+            const roseMini = document.createElement('span');
+            roseMini.className = 'text-[8px] leading-none';
+            roseMini.textContent = '🌹';
+            indicatorWrap.appendChild(roseMini);
+          }
+
+          btn.appendChild(indicatorWrap);
+
+          btn.addEventListener('click', () => {
+            currentDateKey = key;
+            loadDay(key);
+            renderCalendar();
+            closeSidebarMobile();
+          });
+
+          calendarGrid.appendChild(btn);
+        }
+
+        // Render Holidays list below calendar
+        monthHolidayList.innerHTML = '';
+        if (monthHolidays.length === 0) {
+          monthHolidayList.innerHTML = `<li class="text-pine-400 italic text-[11px]">No major holidays listed.</li>`;
+        } else {
+          monthHolidays.forEach(h => {
+            const li = document.createElement('li');
+            li.className = 'p-1.5 rounded-lg hover:bg-pine-50 cursor-pointer flex items-start gap-2 transition';
+            li.innerHTML = `
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-pine-100 text-pine-800 shrink-0">${h.day}</span>
+              <div class="leading-tight">
+                <p class="text-[11px] font-medium text-pine-900">${h.emoji} ${h.en}</p>
+                <p class="text-[10px] font-mm text-pine-600">${h.mm}</p>
+              </div>
+            `;
+            li.addEventListener('click', () => {
+              currentDateKey = h.key;
+              loadDay(h.key);
+              renderCalendar();
+              closeSidebarMobile();
+            });
+            monthHolidayList.appendChild(li);
+          });
+        }
+      }
+
+      // Ensure day entry object structure exists
+      function getDayEntry(key) {
+        if (!entries[key]) {
+          return {
+            pages: [''],
+            mood: '',
+            weather: '',
+            gratitude: '',
+            updatedAt: null
+          };
+        }
+        if (!Array.isArray(entries[key].pages) || entries[key].pages.length === 0) {
+          entries[key].pages = [''];
+        }
+        return entries[key];
+      }
+
+      // Load a daily page
+      function loadDay(key) {
+        const { monthIdx, day, dateObj } = parseDateKey(key);
+        const dayOfWeek = dateObj.getDay();
+
+        dailyDateEn.textContent = `${DAYS_EN[dayOfWeek]}, ${MONTHS_EN[monthIdx]} ${day}, 2027`;
+        dailyDateMm.textContent = `၂၀၂၇ ${MONTHS_MM[monthIdx]} ${toMyanmarDigits(day)} ရက်၊ ${DAYS_MM[dayOfWeek]}`;
+
+        // Holiday Banner
+        const holiday = HOLIDAYS_2027[key];
+        if (holiday) {
+          holidayBanner.classList.remove('hidden');
+          holidayEmoji.textContent = holiday.emoji;
+          holidayNameEn.textContent = holiday.en;
+          holidayNameMm.textContent = holiday.mm;
+        } else {
+          holidayBanner.classList.add('hidden');
+        }
+
+        const data = getDayEntry(key);
+        currentPageIdx = 0;
+
+        // Meta fields
+        gratitudeInput.value = data.gratitude || '';
+        updateMetaButtons('.mood-btn', 'data-mood', data.mood || '');
+        updateMetaButtons('.weather-btn', 'data-weather', data.weather || '');
+
+        // Rose badge
+        if (roses.includes(key)) {
+          roseEarnedBadge.classList.remove('hidden');
+        } else {
+          roseEarnedBadge.classList.add('hidden');
+        }
+
+        // Save status
+        saveStatus.textContent = data.updatedAt
+          ? `Saved ${new Date(data.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+          : 'Not saved yet';
+
+        renderPageTabs(data);
+        diaryTextarea.value = data.pages[currentPageIdx] || '';
+        updateWordCount();
+      }
+
+      function updateMetaButtons(selector, attr, selectedVal) {
+        document.querySelectorAll(selector).forEach(btn => {
+          const val = btn.getAttribute(attr);
+          if (val === selectedVal) {
+            btn.classList.add('bg-white', 'ring-2', 'ring-lake-400', 'shadow-sm');
+          } else {
+            btn.classList.remove('bg-white', 'ring-2', 'ring-lake-400', 'shadow-sm');
+          }
+        });
+      }
+
+      // Render expandable Page Tabs (Page 1, Page 2, ...)
+      function renderPageTabs(data) {
+        pageTabs.innerHTML = '';
+        data.pages.forEach((_, idx) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = [
+            'px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer',
+            idx === currentPageIdx
+              ? 'bg-lake-600 text-white shadow-sm'
+              : 'bg-white border border-pine-200 text-pine-700 hover:bg-pine-50'
+          ].join(' ');
+          tab.textContent = `Page ${idx + 1} / စာမျက်နှာ ${toMyanmarDigits(idx + 1)}`;
+          tab.addEventListener('click', () => {
+            saveCurrentDraftToMemory(false);
+            currentPageIdx = idx;
+            const fresh = getDayEntry(currentDateKey);
+            diaryTextarea.value = fresh.pages[currentPageIdx] || '';
+            renderPageTabs(fresh);
+            updateWordCount();
+          });
+          pageTabs.appendChild(tab);
+        });
+
+        // Show delete page button only when there's more than 1 page
+        if (data.pages.length > 1) {
+          deletePageBtn.classList.remove('hidden');
+        } else {
+          deletePageBtn.classList.add('hidden');
+        }
+      }
+
+      function saveCurrentDraftToMemory(persist = false) {
+        const data = getDayEntry(currentDateKey);
+        data.pages[currentPageIdx] = diaryTextarea.value;
+        data.gratitude = gratitudeInput.value;
+        entries[currentDateKey] = data;
+        if (persist) {
+          data.updatedAt = new Date().toISOString();
+          localStorage.setItem(STORAGE_KEYS.entries, JSON.stringify(entries));
+        }
+      }
+
+      // Add new page for the current day
+      addPageBtn.addEventListener('click', () => {
+        saveCurrentDraftToMemory(false);
+        const data = getDayEntry(currentDateKey);
+        data.pages.push('');
+        currentPageIdx = data.pages.length - 1;
+        entries[currentDateKey] = data;
+        diaryTextarea.value = '';
+        renderPageTabs(data);
+        updateWordCount();
+        diaryTextarea.focus();
+      });
+
+      // Delete current extra page
+      deletePageBtn.addEventListener('click', () => {
+        const data = getDayEntry(currentDateKey);
+        if (data.pages.length <= 1) return;
+        data.pages.splice(currentPageIdx, 1);
+        if (currentPageIdx >= data.pages.length) {
+          currentPageIdx = data.pages.length - 1;
+        }
+        entries[currentDateKey] = data;
+        localStorage.setItem(STORAGE_KEYS.entries, JSON.stringify(entries));
+        diaryTextarea.value = data.pages[currentPageIdx] || '';
+        renderPageTabs(data);
+        updateWordCount();
+      });
+
+      // Mood & Weather click listeners
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const data = getDayEntry(currentDateKey);
+          const mood = btn.getAttribute('data-mood');
+          data.mood = data.mood === mood ? '' : mood;
+          entries[currentDateKey] = data;
+          updateMetaButtons('.mood-btn', 'data-mood', data.mood);
+        });
+      });
+
+      document.querySelectorAll('.weather-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const data = getDayEntry(currentDateKey);
+          const weather = btn.getAttribute('data-weather');
+          data.weather = data.weather === weather ? '' : weather;
+          entries[currentDateKey] = data;
+          updateMetaButtons('.weather-btn', 'data-weather', data.weather);
+        });
+      });
+
+      // Word count helper
+      function updateWordCount() {
+        const text = diaryTextarea.value.trim();
+        const count = text ? text.split(/\s+/).length : 0;
+        wordCountBadge.textContent = `${count} word${count === 1 ? '' : 's'}`;
+      }
+
+      diaryTextarea.addEventListener('input', updateWordCount);
+
+      // Save Entry & Trigger Rose Reward
+      saveEntryBtn.addEventListener('click', () => {
+        saveCurrentDraftToMemory(true);
+        const data = getDayEntry(currentDateKey);
+        const hasContent = data.pages.some(p => p.trim().length > 0) || data.gratitude.trim().length > 0;
+
+        saveStatus.textContent = `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        saveStatus.classList.add('text-pine-700', 'font-medium');
+
+        if (hasContent && !roses.includes(currentDateKey)) {
+          roses.push(currentDateKey);
+          roses.sort();
+          localStorage.setItem(STORAGE_KEYS.roses, JSON.stringify(roses));
+          updateRoseCountUI();
+          roseEarnedBadge.classList.remove('hidden');
+          renderCalendar();
+          showRoseRewardModal(currentDateKey);
+        }
+      });
+
+      // Prev / Next Day Navigation
+      function shiftDay(delta) {
+        saveCurrentDraftToMemory(false);
+        const { dateObj } = parseDateKey(currentDateKey);
+        dateObj.setDate(dateObj.getDate() + delta);
+        if (dateObj.getFullYear() !== 2027) return;
+        const nextKey = formatDateKey(dateObj.getMonth(), dateObj.getDate());
+        currentDateKey = nextKey;
+        currentMonthIdx = dateObj.getMonth();
+        loadDay(nextKey);
+        renderCalendar();
+      }
+
+      document.getElementById('prevDayBtn').addEventListener('click', () => shiftDay(-1));
+      document.getElementById('nextDayBtn').addEventListener('click', () => shiftDay(1));
+
+      // Rose Reward & Garden UI
+      function updateRoseCountUI() {
+        roseCountHeader.textContent = roses.length;
+      }
+
+      function showRoseRewardModal(dateKey) {
+        const { monthIdx, day } = parseDateKey(dateKey);
+        roseRewardDate.textContent = `${MONTHS_EN[monthIdx]} ${day}, 2027 • ၂၀၂၇ ${MONTHS_MM[monthIdx]} ${toMyanmarDigits(day)} ရက်`;
+        roseRewardModal.classList.remove('hidden');
+        roseRewardModal.classList.add('flex');
+      }
+
+      closeRoseModalBtn.addEventListener('click', () => {
+        roseRewardModal.classList.add('hidden');
+        roseRewardModal.classList.remove('flex');
+      });
+
+      function openRoseGarden() {
+        roseGardenTotalLabel.textContent = `Total: ${roses.length} Rose${roses.length === 1 ? '' : 's'} • စုစုပေါင်း နှင်းဆီ ${toMyanmarDigits(roses.length)} ပွင့်`;
+        roseGardenContent.innerHTML = '';
+
+        if (roses.length === 0) {
+          roseGardenContent.innerHTML = `
+            <div class="text-center py-8 text-pine-400">
+              <p class="text-4xl mb-2">🌱</p>
+              <p class="text-sm font-medium text-pine-600">Your garden is waiting to bloom!</p>
+              <p class="text-xs font-mm mt-1">ဒိုင်ယာရီရေးပြီး သိမ်းဆည်းတိုင်း နှင်းဆီတစ်ပွင့် ပွင့်လန်းလာပါမည်။</p>
+            </div>
+          `;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-3 sm:grid-cols-4 gap-3';
+          roses.forEach(dateKey => {
+            const { monthIdx, day } = parseDateKey(dateKey);
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'p-3 rounded-2xl bg-roseGift-50/70 hover:bg-roseGift-100/80 border border-roseGift-100 text-center transition cursor-pointer flex flex-col items-center';
+            card.innerHTML = `
+              <span class="text-3xl mb-1 animate-float">🌹</span>
+              <span class="text-[11px] font-semibold text-pine-800">${MONTHS_EN[monthIdx].slice(0, 3)} ${day}</span>
+            `;
+            card.addEventListener('click', () => {
+              currentDateKey = dateKey;
+              currentMonthIdx = monthIdx;
+              loadDay(dateKey);
+              renderCalendar();
+              closeRoseGarden();
+            });
+            grid.appendChild(card);
+          });
+          roseGardenContent.appendChild(grid);
+        }
+
+        roseGardenModal.classList.remove('hidden');
+        roseGardenModal.classList.add('flex');
+      }
+
+      function closeRoseGarden() {
+        roseGardenModal.classList.add('hidden');
+        roseGardenModal.classList.remove('flex');
+      }
+
+      openRoseGardenBtn.addEventListener('click', openRoseGarden);
+      closeRoseGardenBtn.addEventListener('click', closeRoseGarden);
+      closeRoseGardenFooterBtn.addEventListener('click', closeRoseGarden);
+
+      // Search Modal
+      function openSearch() {
+        searchModal.classList.remove('hidden');
+        searchModal.classList.add('flex');
+        searchInput.focus();
+        runSearch('');
+      }
+
+      function closeSearch() {
+        searchModal.classList.add('hidden');
+        searchModal.classList.remove('flex');
+      }
+
+      function runSearch(query) {
+        const q = query.trim().toLowerCase();
+        searchResults.innerHTML = '';
+
+        const keys = Object.keys(entries).sort();
+        const matches = keys.filter(key => {
+          const item = entries[key];
+          const combined = (item.pages.join(' ') + ' ' + (item.gratitude || '')).toLowerCase();
+          return q === '' ? combined.trim().length > 0 : combined.includes(q);
+        });
+
+        if (matches.length === 0) {
+          searchResults.innerHTML = `<p class="text-xs text-pine-400 text-center py-6">No matching entries found. / ရှာဖွေမှုနှင့် ကိုက်ညီသော မှတ်တမ်းမရှိပါ။</p>`;
+          return;
+        }
+
+        matches.forEach(key => {
+          const item = entries[key];
+          const { monthIdx, day } = parseDateKey(key);
+          const snippet = (item.pages.find(p => p.trim()) || item.gratitude || '').slice(0, 120);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left p-3 rounded-xl border border-pine-100 hover:bg-pine-50 transition cursor-pointer';
+          btn.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-semibold text-pine-800 mb-1">
+              <span>${MONTHS_EN[monthIdx]} ${day}, 2027</span>
+              <span>${item.mood || ''} ${roses.includes(key) ? '🌹' : ''}</span>
+            </div>
+            <p class="text-xs text-pine-600 line-clamp-2">${snippet}...</p>
+          `;
+          btn.addEventListener('click', () => {
+            currentDateKey = key;
+            currentMonthIdx = monthIdx;
+            loadDay(key);
+            renderCalendar();
+            closeSearch();
+          });
+          searchResults.appendChild(btn);
+        });
+      }
+
+      openSearchBtn.addEventListener('click', openSearch);
+      closeSearchBtn.addEventListener('click', closeSearch);
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+
+      // Export / Backup as JSON
+      function exportBackup() {
+        const backupData = {
+          app: 'Thar Aye Nya 2027 Diary',
+          exportedAt: new Date().toISOString(),
+          roses,
+          entries
+        };
+        const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Thar_Aye_Nya_2027_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('exportBtn').addEventListener('click', exportBackup);
+      document.getElementById('exportBtnMobile').addEventListener('click', exportBackup);
+
+      // Mobile Sidebar toggle
+      function openSidebarMobile() {
+        calendarSidebar.classList.remove('-translate-x-full');
+        sidebarBackdrop.classList.remove('hidden');
+      }
+      function closeSidebarMobile() {
+        calendarSidebar.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+      }
+
+      mobileMenuBtn.addEventListener('click', openSidebarMobile);
+      closeSidebarBtn.addEventListener('click', closeSidebarMobile);
+      sidebarBackdrop.addEventListener('click', closeSidebarMobile);
+
+      // Boot
+      window.addEventListener('load', () => {
+        initAuthUI();
+      });
+    })();
+  </script>
+</body>
+</html>
